@@ -1,0 +1,593 @@
+{
+  "timestamp": "2026-04-27T00:55:39.775Z",
+  "reason": "compaction",
+  "status": {
+    "version": "3.0",
+    "lastUpdated": "2026-04-27T00:24:49.021Z",
+    "activeFeatures": [
+      "HACCP",
+      "supabase",
+      "login",
+      "logout",
+      "crypto",
+      "vision",
+      "providers",
+      "auth",
+      "ai-providers",
+      "[id]",
+      "test",
+      "ai",
+      "upload",
+      "extract",
+      "[month]",
+      "print",
+      "compare",
+      "help"
+    ],
+    "primaryFeature": "HACCP",
+    "features": {
+      "HACCP": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T15:18:07.840Z",
+          "lastUpdated": "2026-04-27T00:24:49.017Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\components\\AppHeader.tsx"
+      },
+      "supabase": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T15:48:19.779Z",
+          "lastUpdated": "2026-04-26T15:49:49.367Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\lib\\supabase\\server.ts"
+      },
+      "login": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T15:48:54.555Z",
+          "lastUpdated": "2026-04-26T15:48:54.555Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\login\\page.tsx"
+      },
+      "logout": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T15:48:55.685Z",
+          "lastUpdated": "2026-04-26T15:48:55.685Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\logout\\route.ts"
+      },
+      "crypto": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:29:51.915Z",
+          "lastUpdated": "2026-04-26T16:29:51.915Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\lib\\crypto\\envelope.ts"
+      },
+      "vision": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:30:00.493Z",
+          "lastUpdated": "2026-04-26T16:32:02.972Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\lib\\vision\\index.ts"
+      },
+      "providers": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:30:28.346Z",
+          "lastUpdated": "2026-04-26T16:34:41.080Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\lib\\vision\\providers\\nvidia-ocr.ts"
+      },
+      "auth": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:32:42.252Z",
+          "lastUpdated": "2026-04-26T16:32:42.252Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\lib\\auth\\require-admin.ts"
+      },
+      "ai-providers": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:32:51.032Z",
+          "lastUpdated": "2026-04-26T16:32:51.032Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\api\\ai-providers\\route.ts"
+      },
+      "[id]": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:32:59.364Z",
+          "lastUpdated": "2026-04-26T16:32:59.364Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\api\\ai-providers\\[id]\\route.ts"
+      },
+      "test": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:33:14.659Z",
+          "lastUpdated": "2026-04-26T16:33:14.659Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\api\\ai-providers\\test\\route.ts"
+      },
+      "ai": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T16:33:28.932Z",
+          "lastUpdated": "2026-04-27T00:18:36.095Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\settings\\ai\\page.tsx"
+      },
+      "upload": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T23:56:07.458Z",
+          "lastUpdated": "2026-04-26T23:56:07.458Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\api\\upload\\route.ts"
+      },
+      "extract": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T23:56:22.065Z",
+          "lastUpdated": "2026-04-26T23:56:22.065Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\api\\extract\\route.ts"
+      },
+      "[month]": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-26T23:59:39.428Z",
+          "lastUpdated": "2026-04-27T00:12:02.429Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\logs\\[year]\\[month]\\page.tsx"
+      },
+      "print": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-27T00:11:19.126Z",
+          "lastUpdated": "2026-04-27T00:12:56.983Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\logs\\[year]\\[month]\\print\\page.tsx"
+      },
+      "compare": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-27T00:17:38.607Z",
+          "lastUpdated": "2026-04-27T00:18:09.471Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\settings\\ai\\compare\\CompareTool.tsx"
+      },
+      "help": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-04-27T00:24:47.603Z",
+          "lastUpdated": "2026-04-27T00:24:47.603Z"
+        },
+        "lastFile": "D:\\Users\\wsoh5\\Claude_Agent\\HACCP\\src\\app\\help\\page.tsx"
+      }
+    },
+    "pipeline": {
+      "currentPhase": 1,
+      "level": "Dynamic",
+      "phaseHistory": []
+    },
+    "session": {
+      "startedAt": "2026-04-26T14:43:42.972Z",
+      "onboardingCompleted": false,
+      "lastActivity": "2026-04-27T00:24:49.021Z"
+    },
+    "history": [
+      {
+        "timestamp": "2026-04-26T15:18:07.847Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:18:15.378Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:18:22.281Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:19.786Z",
+        "feature": "supabase",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:22.823Z",
+        "feature": "supabase",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:26.068Z",
+        "feature": "supabase",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:41.483Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:54.558Z",
+        "feature": "login",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:48:55.688Z",
+        "feature": "logout",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:49:01.539Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:49:06.381Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:49:24.786Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:49:49.371Z",
+        "feature": "supabase",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T15:49:55.171Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:29:51.919Z",
+        "feature": "crypto",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:30:00.497Z",
+        "feature": "vision",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:30:17.244Z",
+        "feature": "vision",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:30:28.348Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:30:36.086Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:30:46.727Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:31:51.587Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:32:02.976Z",
+        "feature": "vision",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:32:42.257Z",
+        "feature": "auth",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:32:51.035Z",
+        "feature": "ai-providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:32:59.366Z",
+        "feature": "[id]",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:33:14.661Z",
+        "feature": "test",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:33:28.938Z",
+        "feature": "ai",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:34:15.475Z",
+        "feature": "ai",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:34:39.073Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T16:34:41.083Z",
+        "feature": "providers",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T23:56:07.463Z",
+        "feature": "upload",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T23:56:22.070Z",
+        "feature": "extract",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-26T23:59:39.436Z",
+        "feature": "[month]",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:00:23.634Z",
+        "feature": "[month]",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:10:38.188Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:10:40.223Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:10:41.584Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:11:19.131Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:02.432Z",
+        "feature": "[month]",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:16.326Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:48.923Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:51.434Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:54.810Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:12:56.989Z",
+        "feature": "print",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:17:38.613Z",
+        "feature": "compare",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:17:40.446Z",
+        "feature": "compare",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:18:09.475Z",
+        "feature": "compare",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:18:36.103Z",
+        "feature": "ai",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:24:47.610Z",
+        "feature": "help",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-04-27T00:24:49.020Z",
+        "feature": "HACCP",
+        "phase": "do",
+        "action": "updated"
+      }
+    ],
+    "stateMachine": {
+      "defaultWorkflow": "default",
+      "activeWorkflows": {},
+      "totalTransitions": 0
+    },
+    "automation": {
+      "globalLevel": 2,
+      "trustScore": 40,
+      "pendingApprovals": 0,
+      "lastGateResult": null
+    },
+    "team": {
+      "enabled": true,
+      "stateFile": ".bkit/runtime/agent-state.json",
+      "eventsFile": ".bkit/runtime/agent-events.jsonl"
+    }
+  }
+}

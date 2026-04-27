@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(claude mcp *)",
+      "Bash(cp \"/d/Users/wsoh5/Desktop/정리/AI 강의/강의 준비/54. 전북대 평교원/HACCP/1-1.원료입고검수 점검일지/1-master.pdf\" \"/d/Users/wsoh5/Claude_Agent/HACCP/docs/refs/1-master.pdf\")",
+      "Bash(cp \"/d/Users/wsoh5/Desktop/정리/AI 강의/강의 준비/54. 전북대 평교원/HACCP/1-1.원료입고검수 점검일지/1-data.pdf\" \"/d/Users/wsoh5/Claude_Agent/HACCP/docs/refs/1-data.pdf\")",
+      "Bash(npm install *)"
+    ]
+  }
+}
