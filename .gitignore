@@ -19,3 +19,6 @@ Thumbs.db
 next-env.d.ts
 .vercel
 .turbo
+
+# bkit runtime state (per-session, auto-generated)
+.bkit/
