@@ -5,15 +5,37 @@ import { loadActiveProvider, createProvider } from "@/lib/vision";
 import { PROMPT_VERSION } from "@/lib/vision/prompts";
 import type { DocumentKind } from "@/lib/vision/types";
 
+export const maxDuration = 60;
+export const runtime = "nodejs";
+
 const LOW_CONFIDENCE_THRESHOLD = 0.6;
 
 export async function POST(req: NextRequest) {
+  try {
+    return await handle(req);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    const stack = e instanceof Error ? e.stack : undefined;
+    console.error("[/api/extract] unhandled exception:", msg, stack);
+    return NextResponse.json(
+      { error: `서버 오류: ${msg}`, where: "extract.POST" },
+      { status: 500 }
+    );
+  }
+}
+
+async function handle(req: NextRequest) {
   const me = await getCurrentProfile();
   if (!me) return NextResponse.json({ error: "로그인 필요" }, { status: 401 });
 
-  const body = await req.json();
-  const attachmentId: string | undefined = body?.attachment_id;
-  const documentKind: DocumentKind = body?.document_kind ?? "test_report";
+  let body: Record<string, unknown> = {};
+  try {
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "요청 본문이 JSON이 아닙니다." }, { status: 400 });
+  }
+  const attachmentId: string | undefined = body?.attachment_id as string | undefined;
+  const documentKind: DocumentKind = (body?.document_kind as DocumentKind) ?? "test_report";
   const force: boolean = body?.force === true;
 
   if (!attachmentId) {

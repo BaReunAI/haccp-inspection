@@ -49,7 +49,16 @@ export function decryptKey(blob: EncryptedKey): string {
   const ct = Buffer.from(blob.ciphertext, "base64");
   const decipher = createDecipheriv(ALGO, key, iv);
   decipher.setAuthTag(tag);
-  return Buffer.concat([decipher.update(ct), decipher.final()]).toString("utf8");
+  try {
+    return Buffer.concat([decipher.update(ct), decipher.final()]).toString("utf8");
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    // AES-GCM 인증 실패 → 거의 100% 환경변수 KEK 불일치
+    throw new Error(
+      `API 키 복호화 실패: AI_KEY_ENCRYPTION_SECRET 환경변수가 DB 등록 시점의 값과 일치하지 않습니다. ` +
+        `로컬과 운영(Vercel)의 환경변수 값이 동일한지 확인하거나, /settings/ai 에서 provider 를 다시 등록하세요. (원인: ${msg})`
+    );
+  }
 }
 
 export function maskKey(plaintext: string): string {
