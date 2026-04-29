@@ -16,6 +16,20 @@ const EXT: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
+  try {
+    return await handle(req);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    const stack = e instanceof Error ? e.stack : undefined;
+    console.error("[/api/upload] unhandled exception:", msg, stack);
+    return NextResponse.json(
+      { error: `서버 오류: ${msg}`, where: "upload.POST" },
+      { status: 500 }
+    );
+  }
+}
+
+async function handle(req: NextRequest) {
   const me = await getCurrentProfile();
   if (!me) return NextResponse.json({ error: "로그인 필요" }, { status: 401 });
 
