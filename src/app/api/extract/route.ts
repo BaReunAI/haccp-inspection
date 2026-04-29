@@ -5,6 +5,9 @@ import { loadActiveProvider, createProvider } from "@/lib/vision";
 import { PROMPT_VERSION } from "@/lib/vision/prompts";
 import type { DocumentKind } from "@/lib/vision/types";
 
+export const maxDuration = 60;
+export const runtime = "nodejs";
+
 const LOW_CONFIDENCE_THRESHOLD = 0.6;
 
 export async function POST(req: NextRequest) {

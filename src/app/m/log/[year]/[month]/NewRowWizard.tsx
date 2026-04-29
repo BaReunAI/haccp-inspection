@@ -1,11 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Step = "idle" | "extracting" | "review";
 type OX = "O" | "X" | "";
+
+const MAX_DIMENSION = 1600;
+const COMPRESS_QUALITY = 0.85;
+const COMPRESS_SKIP_THRESHOLD = 600 * 1024;
+
+async function compressImage(file: File): Promise<File> {
+  if (file.size < COMPRESS_SKIP_THRESHOLD) return file;
+  if (!file.type.startsWith("image/")) return file;
+
+  try {
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = () => reject(new Error("이미지 로드 실패"));
+      i.src = dataUrl;
+    });
+
+    const ratio = Math.min(MAX_DIMENSION / img.width, MAX_DIMENSION / img.height, 1);
+    const w = Math.round(img.width * ratio);
+    const h = Math.round(img.height * ratio);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", COMPRESS_QUALITY)
+    );
+    if (!blob || blob.size >= file.size) return file;
+
+    const newName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+    return new File([blob], newName, { type: "image/jpeg", lastModified: Date.now() });
+  } catch {
+    return file;
+  }
+}
+
+async function safeJson(res: Response): Promise<{ ok: boolean; data: Record<string, unknown> }> {
+  const text = await res.text();
+  if (!text) {
+    if (res.status === 504 || res.status === 524 || res.status === 408) {
+      throw new Error("AI 응답 시간 초과(서버 타임아웃). 사진을 더 작게 찍거나 직접 입력하세요.");
+    }
+    if (res.status === 413) {
+      throw new Error("파일이 너무 큽니다. 더 작은 사진으로 다시 시도하세요.");
+    }
+    throw new Error(`서버 응답이 비어있습니다 (HTTP ${res.status}). 잠시 후 다시 시도하세요.`);
+  }
+  try {
+    return { ok: res.ok, data: JSON.parse(text) as Record<string, unknown> };
+  } catch {
+    throw new Error(`서버 응답을 해석할 수 없습니다 (HTTP ${res.status}): ${text.slice(0, 120)}`);
+  }
+}
 
 type ExtractedFields = {
   product_name?: string | null;
@@ -37,6 +101,8 @@ export default function NewRowWizard({
   const [extractError, setExtractError] = useState<string | null>(null);
   const [extracted, setExtracted] = useState<ExtractedResult | null>(null);
   const [busy, setBusy] = useState(false);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryInputRef = useRef<HTMLInputElement | null>(null);
 
   // form fields
   const [itemName, setItemName] = useState("");
@@ -75,8 +141,11 @@ export default function NewRowWizard({
   }
 
   async function onFileSelected(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
+    const original = e.target.files?.[0];
+    e.target.value = "";
+    if (!original) return;
+
+    const f = await compressImage(original);
     setPreviewUrl(URL.createObjectURL(f));
     setStep("extracting");
     setExtractError(null);
@@ -87,25 +156,28 @@ export default function NewRowWizard({
       form.append("inspection_log_id", inspectionLogId);
       form.append("kind", "test_report");
       const upRes = await fetch("/api/upload", { method: "POST", body: form });
-      const up = await upRes.json();
-      if (!upRes.ok) throw new Error(up.error ?? "업로드 실패");
+      const upParsed = await safeJson(upRes);
+      const up = upParsed.data;
+      if (!upParsed.ok) throw new Error((up.error as string) ?? "업로드 실패");
 
       const exRes = await fetch("/api/extract", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ attachment_id: up.attachment_id, document_kind: "test_report" })
       });
-      const ex = await exRes.json();
-      if (!exRes.ok) throw new Error(ex.error ?? "추출 실패");
+      const exParsed = await safeJson(exRes);
+      const ex = exParsed.data;
+      if (!exParsed.ok) throw new Error((ex.error as string) ?? "추출 실패");
 
-      const r = ex.result ?? {};
-      const fields: ExtractedFields = r.fields ?? {};
+      const r = (ex.result as Record<string, unknown>) ?? {};
+      const fields: ExtractedFields = (r.fields as ExtractedFields) ?? {};
+      const job = (ex.job as { id?: string } | undefined) ?? undefined;
       setExtracted({
         fields,
-        field_confidences: r.field_confidences ?? {},
-        overall_confidence: r.overall_confidence ?? 0,
-        needs_review: r.needs_review ?? true,
-        job_id: ex.job?.id
+        field_confidences: (r.field_confidences as Record<string, number>) ?? {},
+        overall_confidence: (r.overall_confidence as number) ?? 0,
+        needs_review: (r.needs_review as boolean) ?? true,
+        job_id: job?.id
       });
       if (fields.product_name) setItemName(fields.product_name);
       if (fields.supplier) setSupplier(fields.supplier);
@@ -187,18 +259,38 @@ export default function NewRowWizard({
 
       {step === "idle" && (
         <div className="mt-4 space-y-3">
-          <label className="block">
-            <span className="block text-sm font-medium">
-              시험성적서·인증서 사진 (카메라 또는 갤러리)
-            </span>
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              capture="environment"
-              onChange={onFileSelected}
-              className="mt-2 block w-full text-sm"
-            />
-          </label>
+          <span className="block text-sm font-medium">시험성적서·인증서 첨부</span>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm font-medium hover:bg-slate-50"
+            >
+              카메라 촬영
+            </button>
+            <button
+              type="button"
+              onClick={() => galleryInputRef.current?.click()}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm font-medium hover:bg-slate-50"
+            >
+              파일 선택
+            </button>
+          </div>
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            capture="environment"
+            onChange={onFileSelected}
+            className="hidden"
+          />
+          <input
+            ref={galleryInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={onFileSelected}
+            className="hidden"
+          />
           <button
             type="button"
             onClick={() => setStep("review")}

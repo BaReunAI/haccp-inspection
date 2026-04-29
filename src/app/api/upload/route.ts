@@ -3,6 +3,9 @@ import { randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentProfile } from "@/lib/auth/require-admin";
 
+export const maxDuration = 30;
+export const runtime = "nodejs";
+
 const ALLOWED_MIMES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 10 * 1024 * 1024;
 
